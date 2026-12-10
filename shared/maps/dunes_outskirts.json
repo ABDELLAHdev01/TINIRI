@@ -1,0 +1,57 @@
+{
+  "id": "dunes_outskirts",
+  "name": "Dunes Outskirts",
+  "zoneType": "PVP",
+  "tileSize": 32,
+  "width": 40,
+  "height": 20,
+  "legend": {
+    "#": { "name": "cliff", "color": "#5a3b25", "solid": true },
+    "s": { "name": "sand", "color": "#d9b36c", "solid": false },
+    "m": { "name": "dark_dune", "color": "#c49a52", "solid": false },
+    "R": { "name": "rock", "color": "#7b6a58", "solid": true },
+    "C": { "name": "cactus", "color": "#4f7d3a", "solid": true },
+    "o": { "name": "oasis_water", "color": "#2f8fb5", "solid": true },
+    "D": { "name": "gate", "color": "#e0b341", "solid": false }
+  },
+  "tiles": [
+    "########################################",
+    "#ssssssssssssssssssssssssssssssssssssss#",
+    "#ssRRssssssssssssssssssssssssssssssssss#",
+    "#ssRRssssssssssssssssssssssssssssssssss#",
+    "#ssssssssssssssssssssssssssssssssssssss#",
+    "#sssssCssssssssssCsssssssssssssssssssss#",
+    "#ssssssssmmmmmmssssssssssssssssssssssss#",
+    "#ssssssssssssssssssssssssssssssssssssss#",
+    "#ssssssssssssssssssoooossssssssssssssss#",
+    "#sssssssssssssssssooooooossssssssssssss#",
+    "Dssssssssssssssssssssssssssssssssssssss#",
+    "Dssssssssssssssssssssssssssssssssssssss#",
+    "#ssssssssssssssssssssssssssssssssssssss#",
+    "#ssssssssssssRRRRssssssssssssssssssssss#",
+    "#ssssssssssssRRRRssssssssssssssssssssss#",
+    "#ssssssssssssssssssssssssssssssssssssss#",
+    "#ssssssssssssssssssssCsssssssssssssssss#",
+    "#ssssssssssssssssssssssssssssssssssssss#",
+    "#ssssssssssssssssssssssssssssssssssssss#",
+    "########################################"
+  ],
+  "spawn": { "x": 3.5, "y": 11 },
+  "warps": [
+    {
+      "id": "west_gate",
+      "x": 0,
+      "y": 10,
+      "w": 2,
+      "h": 2,
+      "targetZone": "medina_plaza",
+      "targetX": 28.5,
+      "targetY": 10
+    }
+  ],
+  "enemySpawns": [
+    { "type": "SAND_WRAITH", "x": 20, "y": 5, "roamRadius": 5, "count": 3 },
+    { "type": "DUNE_SCORPION", "x": 30, "y": 14, "roamRadius": 4, "count": 2 },
+    { "type": "SANDSTONE_GOLEM", "x": 33, "y": 4, "roamRadius": 3, "count": 1 }
+  ]
+}

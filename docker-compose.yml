@@ -1,0 +1,58 @@
+name: tiniri
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: tiniri-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tiniri
+      POSTGRES_USER: ${DB_USER:-tiniri}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-tiniri}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - tiniri-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-tiniri} -d tiniri"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: tiniri-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  server-java:
+    build:
+      context: ./server-java
+    container_name: tiniri-server
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/tiniri
+      DB_USER: ${DB_USER:-tiniri}
+      DB_PASSWORD: ${DB_PASSWORD:-tiniri}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      TINIRI_MAPS_DIR: /app/shared/maps
+      TINIRI_TOKEN_SECRET: ${TINIRI_TOKEN_SECRET:-change-me-change-me-change-me-change-me}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./shared/maps:/app/shared/maps:ro
+
+volumes:
+  tiniri-pgdata:

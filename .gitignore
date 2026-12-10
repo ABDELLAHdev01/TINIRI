@@ -1,0 +1,28 @@
+# Secrets / env
+.env
+
+# Local tooling
+.tools/
+.idea/
+.vscode/
+*.iml
+
+# Java / Gradle
+server-java/.gradle/
+server-java/build/
+server-java/out/
+!server-java/gradle/wrapper/gradle-wrapper.jar
+
+# Godot / .NET
+client-godot/.godot/
+client-godot/.mono/
+client-godot/bin/
+client-godot/obj/
+client-godot/*.translation
+client-godot/export/
+client-godot/export_presets.cfg
+*.user
+
+# OS
+Thumbs.db
+.DS_Store
